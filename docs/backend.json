@@ -1,0 +1,617 @@
+
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user within the CampusMatrix system.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the User entity."
+        },
+        "email": {
+          "type": "string",
+          "description": "User's email address.",
+          "format": "email"
+        },
+        "firstName": {
+          "type": "string",
+          "description": "User's first name."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "User's last name."
+        },
+        "role": {
+          "type": "string",
+          "description": "User's role (e.g., student, admin)."
+        },
+        "semesterStartDate": {
+          "type": "string",
+          "description": "The start date of the user's semester.",
+          "format": "date-time"
+        },
+        "semesterEndDate": {
+          "type": "string",
+          "description": "The end date of the user's semester.",
+          "format": "date-time"
+        },
+        "dailyStudyHours": {
+          "type": "number",
+          "description": "The number of hours the user is available to study daily."
+        }
+      },
+      "required": [
+        "id",
+        "email",
+        "firstName",
+        "lastName",
+        "role"
+      ]
+    },
+    "Course": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Course",
+      "type": "object",
+      "description": "Represents a course offered at the university, created by a user.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Course entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the course."
+        },
+        "userId": {
+          "type": "string",
+          "description": "The ID of the user who created the course."
+        },
+        "color": {
+            "type": "string",
+            "description": "A color code associated with the course for UI theming."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "userId",
+        "color"
+      ]
+    },
+    "Task": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Task",
+      "type": "object",
+      "description": "Represents a task or assignment for a course.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Task entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N Task)"
+        },
+        "courseId": {
+          "type": "string",
+          "description": "Reference to Course."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the task."
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the task."
+        },
+        "dueDate": {
+          "type": "string",
+          "description": "Due date of the task.",
+          "format": "date-time"
+        },
+        "priority": {
+          "type": "string",
+          "description": "Priority of the task (e.g., high, medium, low)."
+        },
+        "status": {
+          "type": "string",
+          "description": "Status of the task (e.g., open, in progress, completed)."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "courseId",
+        "title",
+        "description",
+        "dueDate",
+        "priority",
+        "status"
+      ]
+    },
+    "CalendarEvent": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "CalendarEvent",
+      "type": "object",
+      "description": "Represents an event in the integrated calendar, potentially synced with Google Calendar.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the CalendarEvent entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N CalendarEvent)"
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the calendar event."
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the calendar event."
+        },
+        "startTime": {
+          "type": "string",
+          "description": "Start time of the event.",
+          "format": "date-time"
+        },
+        "endTime": {
+          "type": "string",
+          "description": "End time of the event.",
+          "format": "date-time"
+        },
+        "googleCalendarEventId": {
+          "type": "string",
+          "description": "The id of the event from google calendar to sync with."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "title",
+        "description",
+        "startTime",
+        "endTime"
+      ]
+    },
+    "Note": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Note",
+      "type": "object",
+      "description": "Represents a note taken by a user.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Note entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N Note)"
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the note."
+        },
+        "content": {
+          "type": "string",
+          "description": "Content of the note (rich text)."
+        },
+        "tags": {
+          "type": "array",
+          "description": "Tags associated with the note.",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "title",
+        "content"
+      ]
+    },
+    "FlashcardSet": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "FlashcardSet",
+      "type": "object",
+      "description": "Represents a set of flashcards for a particular subject or course.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the FlashcardSet entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N FlashcardSet)"
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the flashcard set."
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the flashcard set."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "name"
+      ]
+    },
+    "Flashcard": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Flashcard",
+      "type": "object",
+      "description": "Represents a single flashcard within a flashcard set.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Flashcard entity."
+        },
+        "flashcardSetId": {
+          "type": "string",
+          "description": "Reference to FlashcardSet. (Relationship: FlashcardSet 1:N Flashcard)"
+        },
+        "front": {
+          "type": "string",
+          "description": "Text on the front of the flashcard."
+        },
+        "back": {
+          "type": "string",
+          "description": "Text on the back of the flashcard."
+        }
+      },
+      "required": [
+        "id",
+        "flashcardSetId",
+        "front",
+        "back"
+      ]
+    },
+    "StudySession": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "StudySession",
+      "type": "object",
+      "description": "Represents a user's study session using the Pomodoro timer.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the StudySession entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N StudySession)"
+        },
+        "startTime": {
+          "type": "string",
+          "description": "Start time of the study session.",
+          "format": "date-time"
+        },
+        "endTime": {
+          "type": "string",
+          "description": "End time of the study session.",
+          "format": "date-time"
+        },
+        "focusTime": {
+          "type": "number",
+          "description": "Total focus time in minutes."
+        },
+        "breakTime": {
+          "type": "number",
+          "description": "Total break time in minutes."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "startTime",
+        "endTime",
+        "focusTime",
+        "breakTime"
+      ]
+    },
+    "LibraryFile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "LibraryFile",
+      "type": "object",
+      "description": "Represents a file in the user's personal library.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the LibraryFile entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N LibraryFile)"
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the file."
+        },
+        "url": {
+          "type": "string",
+          "description": "The public download URL for the file from Firebase Storage."
+        },
+        "storagePath": {
+          "type": "string",
+          "description": "The path to the file in Firebase Storage."
+        },
+        "size": {
+          "type": "number",
+          "description": "The size of the file in bytes."
+        },
+        "contentType": {
+          "type": "string",
+          "description": "The MIME type of the file."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when the file was uploaded.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "name",
+        "url",
+        "storagePath",
+        "size",
+        "contentType",
+        "createdAt"
+      ]
+    },
+    "Exam": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "title": "Exam",
+        "type": "object",
+        "description": "Represents an exam or major test for a course.",
+        "properties": {
+            "id": {
+                "type": "string",
+                "description": "Unique identifier for the Exam entity."
+            },
+            "userId": {
+                "type": "string",
+                "description": "Reference to User. (Relationship: User 1:N Exam)"
+            },
+            "courseId": {
+                "type": "string",
+                "description": "Reference to Course."
+            },
+            "name": {
+                "type": "string",
+                "description": "Name of the exam."
+            },
+            "date": {
+                "type": "string",
+                "description": "Date and time of the exam.",
+                "format": "date-time"
+            }
+        },
+        "required": [
+            "id",
+            "userId",
+            "courseId",
+            "name",
+            "date"
+        ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user data. Uses path-based ownership: only the user (or an admin) can access. No denormalization needed.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/courses/{courseId}",
+        "definition": {
+          "entityName": "Course",
+          "schema": {
+            "$ref": "#/backend/entities/Course"
+          },
+          "description": "Stores courses created by a specific user. Path-based ownership ensures only the owner can access.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "courseId",
+              "description": "The unique identifier for the course."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/tasks/{taskId}",
+        "definition": {
+          "entityName": "Task",
+          "schema": {
+            "$ref": "#/backend/entities/Task"
+          },
+          "description": "Stores tasks associated with a user. Uses path-based ownership. Includes denormalized 'userId'.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "taskId",
+              "description": "The unique identifier for the task."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/calendarEvents/{calendarEventId}",
+        "definition": {
+          "entityName": "CalendarEvent",
+          "schema": {
+            "$ref": "#/backend/entities/CalendarEvent"
+          },
+          "description": "Stores calendar events for a user. Uses path-based ownership, only the user can access. Includes denormalized 'userId'.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "calendarEventId",
+              "description": "The unique identifier for the calendar event."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/notes/{noteId}",
+        "definition": {
+          "entityName": "Note",
+          "schema": {
+            "$ref": "#/backend/entities/Note"
+          },
+          "description": "Stores notes for a user. Uses path-based ownership, only the user can access. Includes denormalized 'userId'.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "noteId",
+              "description": "The unique identifier for the note."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/flashcardSets/{flashcardSetId}",
+        "definition": {
+          "entityName": "FlashcardSet",
+          "schema": {
+            "$ref": "#/backend/entities/FlashcardSet"
+          },
+          "description": "Stores flashcard sets for a user. Uses path-based ownership, only the user can access. Includes denormalized 'userId'.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "flashcardSetId",
+              "description": "The unique identifier for the flashcard set."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/flashcardSets/{flashcardSetId}/flashcards/{flashcardId}",
+        "definition": {
+          "entityName": "Flashcard",
+          "schema": {
+            "$ref": "#/backend/entities/Flashcard"
+          },
+          "description": "Stores flashcards within a flashcard set. Continues path-based ownership. Includes denormalized 'flashcardSetId'.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "flashcardSetId",
+              "description": "The unique identifier for the flashcard set."
+            },
+            {
+              "name": "flashcardId",
+              "description": "The unique identifier for the flashcard."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/studySessions/{studySessionId}",
+        "definition": {
+          "entityName": "StudySession",
+          "schema": {
+            "$ref": "#/backend/entities/StudySession"
+          },
+          "description": "Stores study sessions for a user. Uses path-based ownership. Includes denormalized 'userId'.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "studySessionId",
+              "description": "The unique identifier for the study session."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/libraryFiles/{fileId}",
+        "definition": {
+          "entityName": "LibraryFile",
+          "schema": {
+            "$ref": "#/backend/entities/LibraryFile"
+          },
+          "description": "Stores files for a user's personal library. Uses path-based ownership. Includes denormalized 'userId'.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "fileId",
+              "description": "The unique identifier for the file."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/exams/{examId}",
+        "definition": {
+            "entityName": "Exam",
+            "schema": {
+                "$ref": "#/backend/entities/Exam"
+            },
+            "description": "Stores exams for a user. Uses path-based ownership. Includes denormalized 'userId'.",
+            "params": [
+                {
+                    "name": "userId",
+                    "description": "The unique identifier for the user."
+                },
+                {
+                    "name": "examId",
+                    "description": "The unique identifier for the exam."
+                }
+            ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to ensure Authorization Independence, Clarity of Intent, and support secure list operations (QAPs). It leverages denormalization to avoid hierarchical authorization dependencies, stores roles directly in the database, and segregates data based on access requirements.\n\nUsers: User data is stored in `/users/{userId}`. This path-based ownership ensures that only the user or an admin can access the user's data. No denormalization is required here.\n\nCourses: Course data is now stored under `/users/{userId}/courses/{courseId}`. This user-centric approach enforces path-based ownership and allows users to manage their own list of courses. The `userId` is denormalized for clarity.\n\nTasks: Tasks are stored under `/users/{userId}/tasks/{taskId}`. This user-centric approach enforces path-based ownership and simplifies queries for a specific user's tasks across all their courses. The `userId` is denormalized for clarity.\n\nCalendarEvents: Calendar events are stored under `/users/{userId}/calendarEvents/{calendarEventId}`. This path-based ownership ensures that only the user can access their calendar events. The `userId` field is denormalized for querying purposes.\n\nNotes: Notes are stored under `/users/{userId}/notes/{noteId}`.  Similar to calendar events, this structure enforces path-based ownership, and the `userId` is denormalized for querying.\n\nFlashcardSets: Flashcard sets are stored under `/users/{userId}/flashcardSets/{flashcardSetId}` ensuring path-based ownership. The `userId` is denormalized within each `FlashcardSet` document.\n\nFlashcards: Flashcards are stored nested within FlashcardSets, using the path `/users/{userId}/flashcardSets/{flashcardSetId}/flashcards/{flashcardId}`. This continues the hierarchical ownership model. We also denormalize the `flashcardSetId` into each Flashcard document.\n\nStudySessions: Study sessions are stored under `/users/{userId}/studySessions/{studySessionId}`. This structure uses path-based ownership. The `userId` is denormalized in each `StudySession`.\n\nLibraryFiles: Files for the personal library are stored under `/users/{userId}/libraryFiles/{fileId}`. This structure ensures path-based ownership, and the `userId` is denormalized for easy querying."
+  }
+}
